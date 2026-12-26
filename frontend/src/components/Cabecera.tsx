@@ -2,8 +2,8 @@ export function Cabecera() {
   return (
     <header className="bg-slate-900 px-6 py-4">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <h1>
-          <span className="text-3xl font-bold text-white">Catálogo de productos</span>
+        <h1 className="text-center text-2xl font-bold text-white sm:text-left sm:text-3xl">
+          Catálogo de productos
         </h1>
 
         <nav aria-label="Navegación principal">
