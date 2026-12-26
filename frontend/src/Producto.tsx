@@ -2,11 +2,13 @@ interface ProductoProps {
   nombre: string
   precio: number
   disponible: boolean
+  imagen: string
 }
 
-export function Producto({ nombre, precio, disponible }: ProductoProps) {
+export function Producto({ nombre, precio, disponible, imagen }: ProductoProps) {
   return (
     <article className="w-64 max-w-full rounded-xl bg-white p-6 text-center shadow-lg">
+      <img src={imagen} alt="" className="mb-4 h-40 w-full rounded-lg object-contain" />
       <h2>
         <span className="font-bold text-slate-900">{nombre}</span>
       </h2>
