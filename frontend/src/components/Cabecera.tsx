@@ -7,7 +7,10 @@ export function Cabecera() {
         </h1>
 
         <nav aria-label="Navegación principal">
-          <a className="font-bold text-white underline hover:text-emerald-300" href="#catalogo">
+          <a
+            className="rounded-sm font-bold text-white underline hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            href="#catalogo"
+          >
             Catálogo
           </a>
         </nav>
