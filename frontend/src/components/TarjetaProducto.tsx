@@ -2,9 +2,10 @@ import type { Producto } from '../types/Producto'
 
 interface TarjetaProductoProps {
   producto: Producto
+  agregarAlCarrito: (producto: Producto) => void
 }
 
-export function TarjetaProducto({ producto }: TarjetaProductoProps) {
+export function TarjetaProducto({ producto, agregarAlCarrito }: TarjetaProductoProps) {
   const estiloDisponibilidad = producto.disponible
     ? 'cursor-pointer bg-white dark:bg-slate-900 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-1 hover:shadow-md motion-safe:active:scale-[0.99]'
     : 'cursor-not-allowed bg-neutro-100 dark:bg-slate-800'
@@ -32,6 +33,7 @@ export function TarjetaProducto({ producto }: TarjetaProductoProps) {
         <button
           type="button"
           disabled={!producto.disponible}
+          onClick={() => agregarAlCarrito(producto)}
           aria-label={`Añadir ${producto.nombre} al carrito`}
           className="mt-auto cursor-pointer rounded-lg bg-marca-700 px-4 py-2 font-bold text-white after:absolute after:inset-0 enabled:hover:bg-slate-900 enabled:active:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-700 disabled:cursor-not-allowed disabled:bg-neutro-200 disabled:text-neutro-600 motion-safe:transition-colors motion-safe:duration-200 dark:bg-sky-300 dark:text-slate-950 dark:enabled:hover:bg-sky-200 dark:enabled:active:bg-sky-100 dark:focus-visible:outline-sky-300 dark:disabled:bg-slate-700 dark:disabled:text-slate-300"
         >
