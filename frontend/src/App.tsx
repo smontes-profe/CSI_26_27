@@ -5,9 +5,9 @@ import { productos } from './data/productos'
 
 function App() {
   return (
-    <div className="flex min-h-screen flex-col font-sans">
+    <div className="flex min-h-screen flex-col bg-neutro-100 font-sans text-neutro-900">
       <Cabecera />
-      <main id="catalogo" className="flex-1 bg-slate-100 px-6 py-10">
+      <main id="catalogo" className="flex-1 px-catalogo py-10">
         <div className="mx-auto max-w-6xl">
           <ListaProductos productos={productos} />
         </div>
