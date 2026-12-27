@@ -1,10 +1,12 @@
 import type { Producto } from '../types/Producto'
+import { formatearPrecio } from '../utils/formatearPrecio'
 
 interface TarjetaProductoProps {
   producto: Producto
+  agregarAlCarrito: (producto: Producto) => void
 }
 
-export function TarjetaProducto({ producto }: TarjetaProductoProps) {
+export function TarjetaProducto({ producto, agregarAlCarrito }: TarjetaProductoProps) {
   const estiloDisponibilidad = producto.disponible
     ? 'cursor-pointer bg-white dark:bg-slate-900 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-1 hover:shadow-md motion-safe:active:scale-[0.99]'
     : 'cursor-not-allowed bg-neutro-100 dark:bg-slate-800'
@@ -22,7 +24,7 @@ export function TarjetaProducto({ producto }: TarjetaProductoProps) {
         <h2 className="text-xl font-bold text-neutro-900 dark:text-slate-100">{producto.nombre}</h2>
         <p className="text-neutro-600 dark:text-slate-300">{producto.descripcion}</p>
         <p className="text-lg font-bold text-marca-700 dark:text-sky-300">
-          {producto.precio.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}
+          {formatearPrecio(producto.precio)}
         </p>
         <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
           {producto.disponible ? 'Disponible' : 'No disponible'}
@@ -32,6 +34,7 @@ export function TarjetaProducto({ producto }: TarjetaProductoProps) {
         <button
           type="button"
           disabled={!producto.disponible}
+          onClick={() => agregarAlCarrito(producto)}
           aria-label={`Añadir ${producto.nombre} al carrito`}
           className="mt-auto cursor-pointer rounded-lg bg-marca-700 px-4 py-2 font-bold text-white after:absolute after:inset-0 enabled:hover:bg-slate-900 enabled:active:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-700 disabled:cursor-not-allowed disabled:bg-neutro-200 disabled:text-neutro-600 motion-safe:transition-colors motion-safe:duration-200 dark:bg-sky-300 dark:text-slate-950 dark:enabled:hover:bg-sky-200 dark:enabled:active:bg-sky-100 dark:focus-visible:outline-sky-300 dark:disabled:bg-slate-700 dark:disabled:text-slate-300"
         >
