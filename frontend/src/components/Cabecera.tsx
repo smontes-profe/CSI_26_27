@@ -1,6 +1,6 @@
 export function Cabecera() {
   return (
-    <header className="bg-marca-700 px-catalogo py-4">
+    <header className="sticky top-0 z-20 w-full bg-marca-700 px-catalogo py-4">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 tablet:flex-row">
         <h1 className="text-center text-2xl font-bold text-white sm:text-left sm:text-3xl">
           Catálogo de productos

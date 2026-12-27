@@ -15,3 +15,9 @@
 
   --breakpoint-tablet: 48rem;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
