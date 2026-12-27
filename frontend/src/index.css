@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-marca-500: oklch(58% 0.17 250);
   --color-marca-700: oklch(43% 0.15 250);

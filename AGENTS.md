@@ -6,3 +6,4 @@ Sigue siempre que puedas las siguientes directrices:
 - Cuando se te pida código intenta usar siempre buenas prácticas y código lo más legible para humanos y especialmente para alumnos de DAW sin experiencia en los frameworks tratados.
 - Intenta sempre ser totalmente honesto con el humano con el que interactúes.
 - Cuando no estés 100% seguro de algo, notifical humano de ello y a ser posible, da una aproximación en form ade porcentaje de cómo de seguro te sientes con la afirmación/resolución propuesta.
+- Cuando termines algo no hagas comprobaciones. Se lo comunicas al humano y que lo compruebe él.
