@@ -1,5 +1,15 @@
 import { useState } from "react";
 
+/*
+Detalles útiles de Tailwind usados aquí:
+* tabular-nums: En el contador, hace que todos los números ocupen el mismo ancho
+   para que el diseño no "tiemble" al pasar de 1 a 8.
+* active:scale-95: Encoge ligeramente el botón al hacer clic para darle
+   un efecto táctil agradable.
+* Template literals (`${color}`): En el selector de color, permite combinar 
+   clases fijas de Tailwind con la clase guardada en el estado useState.
+*/
+
 function App() {
   const [color, setColor] = useState("bg-slate-100");
 
