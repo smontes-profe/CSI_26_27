@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-marca-500: oklch(58% 0.17 250);
+  --color-marca-700: oklch(43% 0.15 250);
+
+  --color-neutro-100: oklch(97% 0.008 250);
+  --color-neutro-200: oklch(91% 0.012 250);
+  --color-neutro-600: oklch(45% 0.02 250);
+  --color-neutro-900: oklch(24% 0.03 250);
+
+  --font-sans: "Segoe UI", ui-sans-serif, sans-serif;
+
+  --spacing-catalogo: 1.25rem;
+
+  --breakpoint-tablet: 48rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
