@@ -5,7 +5,7 @@ import { productos } from './data/productos'
 
 function App() {
   return (
-    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-neutro-100 font-sans text-neutro-900">
+    <div className="flex min-h-screen w-full flex-col bg-neutro-100 font-sans text-neutro-900">
       <Cabecera />
       <main id="catalogo" className="min-h-0 flex-1 scroll-mt-28 px-catalogo py-10">
         <div className="container mx-auto max-w-6xl">

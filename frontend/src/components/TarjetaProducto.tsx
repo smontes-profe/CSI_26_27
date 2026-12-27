@@ -6,7 +6,7 @@ interface TarjetaProductoProps {
 
 export function TarjetaProducto({ producto }: TarjetaProductoProps) {
   return (
-    <article className="flex h-full flex-col rounded-xl border border-neutro-200 bg-white p-catalogo text-left text-neutro-900 shadow-sm">
+    <article className="flex h-full min-w-0 flex-col rounded-xl border border-neutro-200 bg-white p-catalogo text-left wrap-anywhere text-neutro-900 shadow-sm">
       <img
         src={producto.imagen}
         alt={`Fotografía ilustrativa de ${producto.nombre}`}
