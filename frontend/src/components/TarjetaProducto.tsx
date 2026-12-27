@@ -6,14 +6,14 @@ interface TarjetaProductoProps {
 
 export function TarjetaProducto({ producto }: TarjetaProductoProps) {
   return (
-    <article className="rounded-xl border border-neutro-200 bg-white p-catalogo text-left text-neutro-900 shadow-sm">
+    <article className="flex h-full flex-col rounded-xl border border-neutro-200 bg-white p-catalogo text-left text-neutro-900 shadow-sm">
       <img
         src={producto.imagen}
         alt={`Fotografía ilustrativa de ${producto.nombre}`}
-        className="h-48 w-full object-contain"
+        className="h-48 w-full shrink-0 object-contain"
       />
 
-      <div className="flex flex-col gap-2 pt-4">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 pt-4">
         <p className="text-sm text-neutro-600">{producto.categoria}</p>
         <h2 className="text-xl font-bold text-neutro-900">{producto.nombre}</h2>
         <p className="text-neutro-600">{producto.descripcion}</p>
