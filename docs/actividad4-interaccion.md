@@ -25,8 +25,10 @@ El carrito se mantiene en memoria y se vacía al recargar la página.
 ## Añadir y modificar productos
 
 [`Carrito.tsx`](../frontend/src/components/Carrito.tsx) recibe las líneas y las
-funciones de `App` mediante props. Cada línea muestra su producto, precio
-unitario, cantidad y subtotal. La imagen se muestra desde el breakpoint
+funciones de `App` mediante props. Recorre las líneas y utiliza un componente
+[`ElementoCarrito`](../frontend/src/components/ElementoCarrito.tsx) para mostrar
+cada producto, su precio unitario, cantidad, subtotal y botones. La imagen se
+muestra desde el breakpoint
 `tablet` y se oculta en móvil. El total se calcula a partir de las líneas
 actuales, sin guardarlo como otro estado. Los importes se muestran en euros
 mediante [`formatearPrecio.ts`](../frontend/src/utils/formatearPrecio.ts).
