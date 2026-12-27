@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Cabecera } from "./components/Cabecera";
 import { Carrito } from "./components/Carrito";
+import { FormularioEnvio } from "./components/FormularioEnvio";
 import { ListaProductos } from "./components/ListaProductos";
 import { PiePagina } from "./components/PiePagina";
 import { productos } from "./data/productos";
@@ -80,6 +81,7 @@ function App() {
             reducirCantidad={reducirCantidad}
             eliminarDelCarrito={eliminarDelCarrito}
           />
+          <FormularioEnvio />
         </div>
       </main>
       <PiePagina />

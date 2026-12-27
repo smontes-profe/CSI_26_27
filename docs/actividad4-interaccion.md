@@ -41,3 +41,21 @@ título del carrito.
 Los productos no disponibles conservan su botón deshabilitado y la función de
 añadir también comprueba su disponibilidad. El cálculo de importes es una
 simplificación didáctica, no una liquidación real.
+
+## Formulario controlado
+
+[`FormularioEnvio.tsx`](../frontend/src/components/FormularioEnvio.tsx) guarda
+los valores de los campos en estado. Utiliza el componente reutilizable
+[`CampoFormulario.tsx`](../frontend/src/components/CampoFormulario.tsx), al que
+pasa el valor, la función de cambio y los posibles errores mediante props.
+Cada `onChange` actualiza ese estado y
+retira el mensaje de éxito. Nombre y apellidos son opcionales; correo electrónico
+y código postal son obligatorios.
+
+Al enviar, `onSubmit` llama a `preventDefault()` para evitar la recarga. La
+validación usa `trim()` sin modificar los valores mostrados: el correo no puede
+quedar vacío y el código postal debe cumplir `/^[0-9]{5}$/`. Esta expresión
+comprueba únicamente que haya cinco dígitos, no que el código postal exista.
+Según la tarea 3, el correo se comprueba como no vacío, sin validar su formato.
+Los errores se muestran junto a sus campos y un envío válido solo confirma los
+datos para una simulación.
