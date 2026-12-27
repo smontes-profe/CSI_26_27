@@ -1,11 +1,18 @@
-import './App.css'
+import { Cabecera } from './components/Cabecera'
+import { ListaProductos } from './components/ListaProductos'
+import { PiePagina } from './components/PiePagina'
+import { productos } from './data/productos'
 
 function App() {
   return (
-     <div className="flex min-h-screen items-center justify-center bg-slate-900">
-      <h1 className="rounded-xl bg-emerald-500 px-6 py-4 text-3xl font-bold text-white shadow-lg">
-        Hello World!
-      </h1>
+    <div className="flex min-h-screen flex-col font-sans">
+      <Cabecera />
+      <main id="catalogo" className="flex-1 bg-slate-100 px-6 py-10">
+        <div className="mx-auto max-w-6xl">
+          <ListaProductos productos={productos} />
+        </div>
+      </main>
+      <PiePagina />
     </div>
   )
 }

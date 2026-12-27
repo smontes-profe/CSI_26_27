@@ -1,0 +1,58 @@
+import type { Producto } from '../types/Producto'
+
+export const productos: Producto[] = [
+  {
+    id: 1,
+    nombre: 'Teclado de escritorio',
+    descripcion: 'Teclado para trabajar y estudiar con el ordenador.',
+    precio: 29.95,
+    categoria: 'Periféricos',
+    disponible: true,
+    imagen: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Black_Computer_keyboard.jpg/500px-Black_Computer_keyboard.jpg',
+  },
+  {
+    id: 2,
+    nombre: 'Ratón inalámbrico',
+    descripcion: 'Ratón para manejar el ordenador sin cables.',
+    precio: 19.95,
+    categoria: 'Periféricos',
+    disponible: true,
+    imagen: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Mouse%2C_No_Tail.jpg/500px-Mouse%2C_No_Tail.jpg',
+  },
+  {
+    id: 3,
+    nombre: 'Monitor de escritorio',
+    descripcion: 'Pantalla para ampliar el espacio de trabajo.',
+    precio: 159.95,
+    categoria: 'Periféricos',
+    disponible: false,
+    imagen: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vertical_monitor_2.jpg/500px-Vertical_monitor_2.jpg',
+  },
+  {
+    id: 4,
+    nombre: 'Unidad SSD NVMe',
+    descripcion: 'Unidad de almacenamiento para el ordenador.',
+    precio: 79.95,
+    categoria: 'Componentes',
+    disponible: true,
+    imagen: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/A_2230_NVME_SSD.jpg/500px-A_2230_NVME_SSD.jpg',
+  },
+  {
+    id: 5,
+    nombre: 'Teclado para oficina',
+    descripcion: 'Teclado para las tareas habituales de oficina.',
+    precio: 24.95,
+    categoria: 'Periféricos',
+    disponible: false,
+    imagen: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Black_Computer_keyboard.jpg/500px-Black_Computer_keyboard.jpg',
+  },
+  {
+    id: 6,
+    nombre: 'Ratón para oficina',
+    descripcion: 'Ratón para las tareas diarias con el ordenador.',
+    precio: 14.95,
+    categoria: 'Periféricos',
+    disponible: true,
+    imagen: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Mouse%2C_No_Tail.jpg/500px-Mouse%2C_No_Tail.jpg',
+  },
+]
