@@ -20,5 +20,22 @@ producto ya está en el carrito, `map` crea un nuevo array y se copia la línea
 modificada con su nueva cantidad. En caso contrario, se crea un nuevo array con
 la línea añadida. No se modifican el array ni las líneas anteriores.
 
-El carrito se mantiene en memoria y se vacía al recargar la página. El desglose
-y las acciones para modificar o eliminar líneas se implementarán en la tarea 2.
+El carrito se mantiene en memoria y se vacía al recargar la página.
+
+## Añadir y modificar productos
+
+[`Carrito.tsx`](../frontend/src/components/Carrito.tsx) recibe las líneas y las
+funciones de `App` mediante props. Cada línea muestra su producto, precio
+unitario, cantidad y subtotal. La imagen se muestra desde el breakpoint
+`tablet` y se oculta en móvil. El total se calcula a partir de las líneas
+actuales, sin guardarlo como otro estado. Los importes se muestran en euros
+mediante [`formatearPrecio.ts`](../frontend/src/utils/formatearPrecio.ts).
+
+Los botones permiten aumentar, reducir o eliminar una línea. Al reducir una
+cantidad de uno, se elimina la línea. Estas operaciones usan `map` y `filter`
+para crear arrays nuevos. Si se elimina la línea enfocada, el foco vuelve al
+título del carrito.
+
+Los productos no disponibles conservan su botón deshabilitado y la función de
+añadir también comprueba su disponibilidad. El cálculo de importes es una
+simplificación didáctica, no una liquidación real.

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Cabecera } from "./components/Cabecera";
+import { Carrito } from "./components/Carrito";
 import { ListaProductos } from "./components/ListaProductos";
 import { PiePagina } from "./components/PiePagina";
 import { productos } from "./data/productos";
@@ -32,6 +33,24 @@ function App() {
     });
   }
 
+  function reducirCantidad(productoId: number) {
+    setCarrito((carritoAnterior) =>
+      carritoAnterior
+        .map((linea) =>
+          linea.producto.id === productoId
+            ? { ...linea, cantidad: linea.cantidad - 1 }
+            : linea,
+        )
+        .filter((linea) => linea.cantidad > 0),
+    );
+  }
+
+  function eliminarDelCarrito(productoId: number) {
+    setCarrito((carritoAnterior) =>
+      carritoAnterior.filter((linea) => linea.producto.id !== productoId),
+    );
+  }
+
   const cantidadProductos = carrito.reduce(
     (total, linea) => total + linea.cantidad,
     0,
@@ -48,7 +67,19 @@ function App() {
           <p className="mb-4 text-sm font-bold" aria-live="polite" aria-atomic="true">
             Carrito: {cantidadProductos} {cantidadProductos === 1 ? "producto" : "productos"}
           </p>
+          <a
+            href="#carrito"
+            className="mb-4 inline-block font-bold text-marca-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-700 dark:text-sky-300 dark:focus-visible:outline-sky-300"
+          >
+            Ver carrito
+          </a>
           <ListaProductos productos={productos} agregarAlCarrito={agregarAlCarrito} />
+          <Carrito
+            lineas={carrito}
+            agregarAlCarrito={agregarAlCarrito}
+            reducirCantidad={reducirCantidad}
+            eliminarDelCarrito={eliminarDelCarrito}
+          />
         </div>
       </main>
       <PiePagina />

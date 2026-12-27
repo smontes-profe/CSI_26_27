@@ -1,4 +1,5 @@
 import type { Producto } from '../types/Producto'
+import { formatearPrecio } from '../utils/formatearPrecio'
 
 interface TarjetaProductoProps {
   producto: Producto
@@ -23,7 +24,7 @@ export function TarjetaProducto({ producto, agregarAlCarrito }: TarjetaProductoP
         <h2 className="text-xl font-bold text-neutro-900 dark:text-slate-100">{producto.nombre}</h2>
         <p className="text-neutro-600 dark:text-slate-300">{producto.descripcion}</p>
         <p className="text-lg font-bold text-marca-700 dark:text-sky-300">
-          {producto.precio.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}
+          {formatearPrecio(producto.precio)}
         </p>
         <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
           {producto.disponible ? 'Disponible' : 'No disponible'}
